@@ -1,0 +1,50 @@
+<svg class="vz-diagram" viewBox="0 0 760 360" role="img" aria-labelledby="dl-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="dl-t">What install.sh puts where</title>
+  <!-- the install folder -->
+  <rect class="d-panel" x="10" y="10" width="470" height="340" rx="12"/>
+  <text class="d-cap" x="30" y="38">~/.local/share/visualis/</text>
+  <g transform="translate(30,56)">
+    <rect class="d-box" width="205" height="62" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">app/</text><text class="d-s" x="14" y="47">the code, a git checkout</text>
+  </g>
+  <g transform="translate(250,56)">
+    <rect class="d-box" width="210" height="62" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">env/</text><text class="d-s" x="14" y="47">its own Python 3.12 + packages</text>
+  </g>
+  <g transform="translate(250,134)">
+    <rect class="d-box" width="210" height="86" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9" style="fill:var(--vz-gpi)"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">data/</text><text class="d-s" x="14" y="47">templates, electrode models,</text><text class="d-s" x="14" y="63">atlas library, tract atlas</text>
+    <text class="d-m" x="14" y="79">from the data packs</text>
+  </g>
+  <g transform="translate(30,134)">
+    <rect class="d-box" width="205" height="86" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9" style="fill:var(--vz-stn)"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">user/</text><text class="d-s" x="14" y="47">your saved scenes, renders,</text><text class="d-s" x="14" y="63">screenshots, settings, caches</text>
+    <text class="d-m" x="14" y="79">kept on update, uninstall</text>
+  </g>
+  <g transform="translate(30,236)">
+    <rect class="d-box" width="205" height="44" rx="8"/><text class="d-h" x="14" y="27">bin/uv</text><text class="d-m" x="80" y="27">Python installer</text>
+  </g>
+  <g transform="translate(250,236)">
+    <rect class="d-box" width="210" height="44" rx="8"/><text class="d-h" x="14" y="27">install.json</text><text class="d-m" x="106" y="27">packs, source</text>
+  </g>
+  <text class="d-m" x="30" y="312">app/dti_utils/resources  →  data/</text>
+  <text class="d-m" x="30" y="330">app/dti_utils/outputs    →  user/</text>
+  <!-- launchers -->
+  <rect class="d-panel" x="500" y="10" width="250" height="160" rx="12"/>
+  <text class="d-cap" x="520" y="38">launchers</text>
+  <g transform="translate(520,56)">
+    <rect class="d-box-dark" width="210" height="44" rx="8"/><text class="d-h-inv" x="14" y="27">~/.local/bin/visualis</text>
+  </g>
+  <g transform="translate(520,110)">
+    <rect class="d-box" width="210" height="44" rx="8"/><text class="d-s" x="14" y="20">app grid entry + icon</text><text class="d-m" x="14" y="36">~/.local/share/applications</text>
+  </g>
+  <!-- data source -->
+  <rect class="d-panel" x="500" y="190" width="250" height="160" rx="12"/>
+  <text class="d-cap" x="520" y="218">data packs come from</text>
+  <text class="d-s" x="520" y="246">GitHub release</text>
+  <text class="d-m" x="520" y="264">data-2026.11.25 (private, token)</text>
+  <text class="d-s" x="520" y="294">or a folder you name</text>
+  <text class="d-m" x="520" y="312">--data-source /media/…/visualis-data</text>
+  <path class="d-arrow" d="M500 270 C 484 270, 484 178, 462 178" marker-end="url(#dl-a)"/>
+  <defs><marker id="dl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
+</svg>

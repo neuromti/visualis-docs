@@ -1,0 +1,47 @@
+<svg class="vz-diagram" viewBox="0 0 760 330" role="img" aria-labelledby="sm-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="sm-t">A scene holds objects and scene settings; three views show it</title>
+  <defs><marker id="sm-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="d-panel" x="10" y="10" width="420" height="310" rx="12"/>
+  <text class="d-cap" x="30" y="38">a scene</text>
+  <text class="d-m" x="300" y="38">saved as one .json</text>
+  <!-- objects -->
+  <g transform="translate(30,54)">
+    <rect class="d-box" width="180" height="250" rx="8"/>
+    <text class="d-h" x="14" y="26">Objects</text>
+    <text class="d-m" x="14" y="44">files on disk + their style</text>
+    <g transform="translate(14,60)"><rect class="d-row" width="152" height="26" rx="5"/><rect x="9" y="9" width="8" height="8" rx="1.5" style="fill:var(--vz-stn)"/><text class="d-s" x="26" y="17">STN left</text><text class="d-tag" x="118" y="17">Binary</text></g>
+    <g transform="translate(14,92)"><rect class="d-row" width="152" height="26" rx="5"/><rect x="9" y="9" width="8" height="8" rx="1.5" style="fill:var(--vz-gpi)"/><text class="d-s" x="26" y="17">GPi left</text><text class="d-tag" x="118" y="17">Prob</text></g>
+    <g transform="translate(14,124)"><rect class="d-row" width="152" height="26" rx="5"/><rect x="9" y="9" width="8" height="8" rx="1.5" style="fill:var(--vz-drtt)"/><text class="d-s" x="26" y="17">DRTT left</text><text class="d-tag" x="116" y="17">Fibers</text></g>
+    <g transform="translate(14,156)"><rect class="d-row" width="152" height="26" rx="5"/><rect x="9" y="9" width="8" height="8" rx="1.5" style="fill:var(--vz-v3)"/><text class="d-s" x="26" y="17">cortex.stl</text><text class="d-tag" x="118" y="17">Mesh</text></g>
+    <text class="d-m" x="14" y="206">colour, opacity, type,</text>
+    <text class="d-m" x="14" y="222">material, 2D look</text>
+  </g>
+  <!-- settings -->
+  <g transform="translate(225,54)">
+    <rect class="d-box" width="185" height="250" rx="8"/>
+    <text class="d-h" x="14" y="26">Scene settings</text>
+    <text class="d-m" x="14" y="44">3D view options</text>
+    <text class="d-s" x="14" y="74">Background brain, slices</text>
+    <text class="d-s" x="14" y="98">Glass brain</text>
+    <text class="d-s" x="14" y="122">Display, lighting</text>
+    <text class="d-s" x="14" y="146">Electrodes</text>
+    <text class="d-s" x="14" y="170">Camera</text>
+    <text class="d-m" x="14" y="222">+ slicer base layer</text>
+  </g>
+  <!-- views -->
+  <g transform="translate(520,22)">
+    <rect class="d-box-dark" width="230" height="74" rx="10"/>
+    <text class="d-h-inv" x="16" y="30">2D view</text><text class="d-m-inv" x="16" y="52">the slicer, in the window</text>
+  </g>
+  <g transform="translate(520,128)">
+    <rect class="d-box-dark" width="230" height="74" rx="10"/>
+    <text class="d-h-inv" x="16" y="30">3D window</text><text class="d-m-inv" x="16" y="52">editable, still or movie</text>
+  </g>
+  <g transform="translate(520,234)">
+    <rect class="d-box" width="230" height="74" rx="10"/>
+    <text class="d-h" x="16" y="30">Export</text><text class="d-m" x="16" y="52">a web page (+ .glb)</text>
+  </g>
+  <path class="d-arrow" d="M430 120 C 475 120, 480 59, 516 59" marker-end="url(#sm-a)"/>
+  <path class="d-arrow" d="M430 165 L 516 165" marker-end="url(#sm-a)"/>
+  <path class="d-arrow" d="M430 210 C 475 210, 480 271, 516 271" marker-end="url(#sm-a)"/>
+</svg>

@@ -1,0 +1,1459 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The lab's MRI and DTI viewer: masks, tractograms, atlases and DBS electrodes in 2D and 3D.">
+      
+      
+      
+        <link rel="canonical" href="https://neuromti.github.io/visualis-docs/start/install/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../first-scene/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Install - Visualis</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/visualis.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/landing.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#install" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." class="md-header__button md-logo" aria-label="Visualis" data-md-component="logo">
+  <img src="../../assets/voxel-sphere.png" alt="logo">
+</a>
+    <label class="md-header__button md-icon" for="__drawer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic"><span class="md-ellipsis">Visualis</span></div>
+        <div class="md-header__topic" data-md-component="header-topic"><span class="md-ellipsis">Install</span></div>
+      </div>
+    </div>
+    <div class="vz-links">
+      
+      <a href="./" aria-current="true">Install</a>
+      
+      <a href="../../guide/">Guide</a>
+      
+      <a href="../../reference/">Reference</a>
+      
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search" aria-label="search.title" title="search.title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    
+<nav class="vz-menu vz-menu-side" aria-label="Documentation">
+  
+  <details open>
+    <summary>Getting started</summary>
+    <ul>
+      
+      <li><a href="../">Overview</a></li>
+      
+      <li><a href="./" aria-current="page">Install</a></li>
+      
+      <li><a href="../first-scene/">Your first scene</a></li>
+      
+    </ul>
+  </details>
+  
+  <details>
+    <summary>Guide</summary>
+    <ul>
+      
+      <li><a href="../../guide/">Overview</a></li>
+      
+      <li><a href="../../guide/objects/">Objects and styling</a></li>
+      
+      <li><a href="../../guide/atlases/">Atlas library and tract names</a></li>
+      
+      <li><a href="../../guide/electrodes/">Electrodes</a></li>
+      
+      <li><a href="../../guide/slicer/">The 2D slicer</a></li>
+      
+      <li><a href="../../guide/view3d/">The 3D view and rendering</a></li>
+      
+      <li><a href="../../guide/glass-brain/">Glass brain</a></li>
+      
+      <li><a href="../../guide/clean-view/">Clean view</a></li>
+      
+      <li><a href="../../guide/scenes/">Saved and recent scenes</a></li>
+      
+      <li><a href="../../guide/export/">Sharing a scene</a></li>
+      
+    </ul>
+  </details>
+  
+  <details>
+    <summary>Reference</summary>
+    <ul>
+      
+      <li><a href="../../reference/">Overview</a></li>
+      
+      <li><a href="../../reference/scripting/">Scripting with visualis</a></li>
+      
+      <li><a href="../../reference/shortcuts/">Keyboard shortcuts</a></li>
+      
+      <li><a href="../../reference/troubleshooting/">Doctor, update, uninstall</a></li>
+      
+      <li><a href="../../reference/other-tools/">Other DTI Utils tools</a></li>
+      
+    </ul>
+  </details>
+  
+</nav>
+  
+  
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Visualis" class="md-nav__button md-logo" aria-label="Visualis" data-md-component="logo">
+      
+  <img src="../../assets/voxel-sphere.png" alt="logo">
+
+    </a>
+    Visualis
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-in-two-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install in two commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-goes-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What goes where
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-scene/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first scene
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and styling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/atlases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atlas library and tract names
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/electrodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slicer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 2D slicer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/view3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 3D view and rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/glass-brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glass brain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/clean-view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clean view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/scenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saved and recent scenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing a scene
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting with visualis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard shortcuts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Doctor, update, uninstall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/other-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other DTI Utils tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#install-in-two-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install in two commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data-packs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data packs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-goes-where" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What goes where
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h1>
+<p>Visualis installs for one user, in your home folder, with its own Python and its own copy of the lab's data. Nothing goes system-wide; the only step that may need <code>sudo</code> is offered, never taken without asking.</p>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Linux, 64-bit Intel/AMD</strong>, glibc 2.34 or newer: Ubuntu 22.04, Debian 12 or later</td>
+<td>The installer checks both and stops otherwise.</td>
+</tr>
+<tr>
+<td><strong>Read access to <code>neuromti/dti_utils</code></strong> on GitHub</td>
+<td>The code and the data are in this private repository. Ask a lab admin to add you.</td>
+</tr>
+<tr>
+<td><strong>An SSH key on GitHub</strong></td>
+<td>The code is cloned over SSH. See <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account">GitHub's guide</a>.</td>
+</tr>
+<tr>
+<td><strong>A fine-grained token</strong>, <em>Contents: Read-only</em> on <code>neuromti/dti_utils</code></td>
+<td>The data packs are assets of a private release. The installer asks for it once and does not store it.</td>
+</tr>
+<tr>
+<td><strong><code>git</code> and <code>curl</code></strong></td>
+<td><code>sudo apt install git curl</code> if they are missing.</td>
+</tr>
+<tr>
+<td><strong>Disk space:</strong> 3 GB for the program, about 12 GB for the data</td>
+<td>Downloads need about twice the data size while they run.</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary>Making the token</summary>
+<p>On github.com: <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>.
+Set <em>Resource owner</em> to <code>neuromti</code>, <em>Repository access</em> to <em>Only select repositories</em> → <code>dti_utils</code>, and under <em>Repository permissions</em> give <strong>Contents: Read-only</strong>. Copy the token; you paste it when the installer asks.</p>
+<p>If <code>GITHUB_TOKEN</code> (or <code>GH_TOKEN</code>) is set, or git already keeps a token for github.com, the installer uses that and does not ask.</p>
+</details>
+<h2 id="install-in-two-commands">Install in two commands<a class="headerlink" href="#install-in-two-commands" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>git@github.com:neuromti/dti_utils.git<span class="w"> </span>~/.local/share/visualis/app
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>~/.local/share/visualis/app/install.sh
+</code></pre></div>
+<p>The installer then works through these steps, printing each as it goes:</p>
+<ol class="vz-steps">
+<li><strong>Checks this computer:</strong> Linux, x86-64, glibc, <code>git</code>, <code>curl</code> and free space.</li>
+<li><strong>Shows what data it will download</strong>, pack by pack with sizes and the total, and waits for <kbd>Enter</kbd>. Stop here with <kbd>Ctrl</kbd>+<kbd>C</kbd> to pick other packs (see <a href="#options">Options</a>).</li>
+<li><strong>Sets up Visualis's own Python:</strong> gets <a href="https://docs.astral.sh/uv/">uv</a>, makes a Python 3.12 environment and installs the pinned packages from <code>dti_utils/packaging/requirements.lock</code>.</li>
+<li><strong>Checks the system libraries Qt needs</strong> for its windows. If some are missing it names the apt packages and offers to install them with <code>sudo apt</code>.</li>
+<li><strong>Downloads the data packs</strong>: the atlases and the tract atlas are included. It asks once for your GitHub token (see <a href="#before-you-start">Before you start</a>), checks every part against its checksum and unpacks it. A download that breaks off resumes where it stopped.</li>
+<li><strong>Adds the <code>visualis</code> command</strong> to <code>~/.local/bin</code> and a <strong>Visualis launcher with its icon</strong> to the app grid.</li>
+<li><strong>Runs <code>visualis doctor</code></strong>, which lists what is installed and what is missing.</li>
+</ol>
+
+<p>When it says <strong>Done</strong>, start Visualis from the app grid, or in a terminal:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>visualis<span class="w"> </span>start
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title"><code>~/.local/bin</code> on your PATH</p>
+<p>If the installer says <code>~/.local/bin</code> is not on your PATH, add it once, then open a new terminal:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s1">'export PATH="$HOME/.local/bin:$PATH"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
+</code></pre></div></p>
+</div>
+<h2 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>~/.local/share/visualis/app/install.sh<span class="w"> </span>--packs<span class="w"> </span>core<span class="w"> </span>--yes
+</code></pre></div>
+<dl>
+<dt><code>--packs default|all|core|core,atlases,…</code></dt>
+<dd>Which data packs to install. <code>default</code> is every pack except the optional ones; <code>all</code> adds those; a comma list picks packs by name. <code>core</code> is always included.</dd>
+<dt><code>--data-source FOLDER</code></dt>
+<dd>Copy the packs from a folder instead of downloading them, for example a lab-share copy or a USB disk. It also takes an <code>https://</code> URL or <code>github:OWNER/REPO@TAG</code>.</dd>
+<dt><code>--no-data</code></dt>
+<dd>Skip the data for now. <code>visualis update</code> installs it later.</dd>
+<dt><code>--yes</code></dt>
+<dd>Ask nothing; install missing system libraries with <code>sudo</code> straight away.</dd>
+</dl>
+<p>Running <code>install.sh</code> again repairs or completes an install. It only fetches packs that are missing or changed.</p>
+<h2 id="the-data-packs">The data packs<a class="headerlink" href="#the-data-packs" title="Permanent link">&para;</a></h2>
+<p>The two commands above install every pack except the optional one, about 11.6 GB: the atlases and the tract atlas included. For less, use <code>--packs core</code> (91 MB) and add the rest later with <code>visualis update --packs default</code>; for the optional warps, <code>--packs all</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Pack</th>
+<th style="text-align: right;">Size</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core</code></td>
+<td style="text-align: right;">91 MB</td>
+<td>Electrode models, small MNI templates, the glass-brain template and the mesher. Always installed.</td>
+</tr>
+<tr>
+<td><code>templates</code></td>
+<td style="text-align: right;">0.8 GB</td>
+<td>High-resolution background brains: the 200 µm histology template, MNI 2009b hi-res.</td>
+</tr>
+<tr>
+<td><code>atlases</code></td>
+<td style="text-align: right;">6.1 GB</td>
+<td>The atlas library in MNI 2009b, about 70 atlases.</td>
+</tr>
+<tr>
+<td><code>tractatlas</code></td>
+<td style="text-align: right;">4.6 GB</td>
+<td>The tract atlas bundles, used to show and name tracts.</td>
+</tr>
+<tr>
+<td><code>transformations</code></td>
+<td style="text-align: right;">1.1 GB</td>
+<td><em>Optional.</em> Warps between MNI 152-2005 and MNI 2009b.</td>
+</tr>
+</tbody>
+</table>
+<p>They come from the private GitHub release <code>data-2026.11.25</code> of <code>neuromti/dti_utils</code>; <code>dti_utils/packaging/data_release.txt</code> says which release goes with your version of the code.</p>
+<div class="admonition tip">
+<p class="admonition-title">On the lab network</p>
+<p>Downloading 12 GB from GitHub is slow. If the packs are on a share you can reach, install from there:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>~/.local/share/visualis/app/install.sh<span class="w"> </span>--data-source<span class="w"> </span>/path/to/visualis-data
+</code></pre></div></p>
+</div>
+<h2 id="what-goes-where">What goes where<a class="headerlink" href="#what-goes-where" title="Permanent link">&para;</a></h2>
+<figure class="vz-figure">
+<p><svg class="vz-diagram" viewBox="0 0 760 360" role="img" aria-labelledby="dl-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="dl-t">What install.sh puts where</title>
+  <!-- the install folder -->
+  <rect class="d-panel" x="10" y="10" width="470" height="340" rx="12"/>
+  <text class="d-cap" x="30" y="38">~/.local/share/visualis/</text>
+  <g transform="translate(30,56)">
+    <rect class="d-box" width="205" height="62" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">app/</text><text class="d-s" x="14" y="47">the code, a git checkout</text>
+  </g>
+  <g transform="translate(250,56)">
+    <rect class="d-box" width="210" height="62" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">env/</text><text class="d-s" x="14" y="47">its own Python 3.12 + packages</text>
+  </g>
+  <g transform="translate(250,134)">
+    <rect class="d-box" width="210" height="86" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9" style="fill:var(--vz-gpi)"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">data/</text><text class="d-s" x="14" y="47">templates, electrode models,</text><text class="d-s" x="14" y="63">atlas library, tract atlas</text>
+    <text class="d-m" x="14" y="79">from the data packs</text>
+  </g>
+  <g transform="translate(30,134)">
+    <rect class="d-box" width="205" height="86" rx="8"/><rect class="d-vox" x="14" y="16" width="9" height="9" style="fill:var(--vz-stn)"/><rect class="d-vox2" x="25" y="16" width="9" height="9"/>
+    <text class="d-h" x="44" y="26">user/</text><text class="d-s" x="14" y="47">your saved scenes, renders,</text><text class="d-s" x="14" y="63">screenshots, settings, caches</text>
+    <text class="d-m" x="14" y="79">kept on update, uninstall</text>
+  </g>
+  <g transform="translate(30,236)">
+    <rect class="d-box" width="205" height="44" rx="8"/><text class="d-h" x="14" y="27">bin/uv</text><text class="d-m" x="80" y="27">Python installer</text>
+  </g>
+  <g transform="translate(250,236)">
+    <rect class="d-box" width="210" height="44" rx="8"/><text class="d-h" x="14" y="27">install.json</text><text class="d-m" x="106" y="27">packs, source</text>
+  </g>
+  <text class="d-m" x="30" y="312">app/dti_utils/resources  →  data/</text>
+  <text class="d-m" x="30" y="330">app/dti_utils/outputs    →  user/</text>
+  <!-- launchers -->
+  <rect class="d-panel" x="500" y="10" width="250" height="160" rx="12"/>
+  <text class="d-cap" x="520" y="38">launchers</text>
+  <g transform="translate(520,56)">
+    <rect class="d-box-dark" width="210" height="44" rx="8"/><text class="d-h-inv" x="14" y="27">~/.local/bin/visualis</text>
+  </g>
+  <g transform="translate(520,110)">
+    <rect class="d-box" width="210" height="44" rx="8"/><text class="d-s" x="14" y="20">app grid entry + icon</text><text class="d-m" x="14" y="36">~/.local/share/applications</text>
+  </g>
+  <!-- data source -->
+  <rect class="d-panel" x="500" y="190" width="250" height="160" rx="12"/>
+  <text class="d-cap" x="520" y="218">data packs come from</text>
+  <text class="d-s" x="520" y="246">GitHub release</text>
+  <text class="d-m" x="520" y="264">data-2026.11.25 (private, token)</text>
+  <text class="d-s" x="520" y="294">or a folder you name</text>
+  <text class="d-m" x="520" y="312">--data-source /media/…/visualis-data</text>
+  <path class="d-arrow" d="M500 270 C 484 270, 484 178, 462 178" marker-end="url(#dl-a)"/>
+  <defs><marker id="dl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
+</svg></p>
+<p class="caption">Everything lives under <code>~/.local/share/visualis</code> (or <code>$VISUALIS_HOME</code>). Inside the checkout, <code>resources/</code> and <code>outputs/</code> are links to <code>data/</code> and <code>user/</code>, so the code finds them where it always has.</p>
+</figure>
+<p>Your own files, saved scenes included, are in <code>user/</code>. <code>visualis update</code> never touches them, and <code>visualis uninstall</code> keeps them unless you add <code>--all</code>.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p><a class="md-button md-button--primary" href="../first-scene/">Your first scene</a> <a class="md-button" href="../../reference/troubleshooting/">If something is missing: doctor</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Getting started">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Getting started
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../first-scene/" class="md-footer__link md-footer__link--next" aria-label="Next: Your first scene">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Your first scene
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      DTI Utils · MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/landing.js"></script>
+      
+    
+  </body>
+</html>

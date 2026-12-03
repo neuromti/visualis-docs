@@ -1,0 +1,269 @@
+/* ============================================================
+   Visualis docs: the app's look (dti_utils/app/web/app.css)
+   White, black and greys, Google Sans, no frames or shadows
+   where space does the job.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Google+Sans+Code:wght@400;500&display=swap");
+
+/* ---------- tokens: the app's light theme ---------- */
+:root {
+  --vz-canvas: #ededed;
+  --vz-surface: #ffffff;
+  --vz-surface-2: #f7f7f7;
+  --vz-sunken: #f1f1f1;
+  --vz-hover: #f4f4f4;
+  --vz-border: #e4e4e4;
+  --vz-border-strong: #c4c4c4;
+  --vz-text: #1a1a1a;
+  --vz-text-strong: #111111;
+  --vz-text-2: #5c5c5c;
+  --vz-muted: #7a7a7a;
+  --vz-accent: #1a1a1a;
+  --vz-on-accent: #ffffff;
+  --vz-viewer: #121212;
+  --vz-viewer-line: #2a2a2a;
+  --vz-console: #1c1c1c;
+  --vz-danger: #b4474e;
+  --vz-warn: #9a6a10;
+  --vz-shadow-card: none;
+  --vz-shadow-raised: none;
+  --vz-shadow-pop: 0 8px 26px rgba(0, 0, 0, .14);
+  --vz-r-card: 0;
+  --vz-r-ctl: 0;
+  /* voxel greys of the logo, light to dark */
+  --vz-v1: #d9d9d9;
+  --vz-v2: #a9a9a9;
+  --vz-v3: #6e6e6e;
+  --vz-v4: #3a3a3a;
+  /* the demo palette used in the screenshots (app PALETTE) */
+  --vz-stn: #e9c46a;
+  --vz-gpi: #264653;
+  --vz-rn: #e76f51;
+  --vz-drtt: #2a9d8f;
+}
+
+/* ---------- map onto Material ---------- */
+:root, [data-md-color-scheme="default"] {
+  --md-text-font: "Google Sans";
+  --md-code-font: "Google Sans Code";
+  --md-primary-fg-color: var(--vz-surface);
+  --md-primary-fg-color--light: var(--vz-surface);
+  --md-primary-fg-color--dark: var(--vz-surface);
+  --md-primary-bg-color: var(--vz-text);
+  --md-primary-bg-color--light: var(--vz-text-2);
+  --md-accent-fg-color: var(--vz-text-strong);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--vz-text) 8%, transparent);
+  --md-default-bg-color: var(--vz-surface);
+  --md-default-fg-color: var(--vz-text);
+  --md-default-fg-color--light: var(--vz-text-2);
+  --md-default-fg-color--lighter: var(--vz-muted);
+  --md-default-fg-color--lightest: var(--vz-border);
+  --md-typeset-color: var(--vz-text);
+  --md-typeset-a-color: var(--vz-text-strong);
+  --md-code-bg-color: var(--vz-surface-2);
+  --md-code-fg-color: var(--vz-text);
+  --md-footer-bg-color: #fff;
+  --md-footer-bg-color--dark: #fff;
+  --md-footer-fg-color: #111;
+  --md-footer-fg-color--light: #555;
+  --md-footer-fg-color--lighter: #666;
+}
+body { -webkit-font-smoothing: antialiased; }
+.md-typeset { font-size: .78rem; line-height: 1.68; }
+
+/* ---------- header: logo, three links, search ---------- */
+.md-header, .md-header--shadow { background: #fff; color: #111; box-shadow: none; }
+.md-header__inner { min-height: 3.2rem; }
+.md-header__button.md-logo { margin: 0; padding: .4rem .2rem .4rem .6rem; }
+.md-header__button.md-logo img { width: 1.4rem; height: 1.4rem; }
+.md-header__title { margin-left: .3rem; font-size: .8rem; font-weight: 600; }
+.vz-links { display: none; gap: 1.6rem; margin-right: .6rem; }
+.vz-links a { display: flex; align-items: center; min-height: 44px; font-size: .8rem; color: #111; }
+.vz-links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+.vz-links a:hover { color: #666; }
+@media screen and (min-width: 45em) { .vz-links { display: flex; } }
+@media screen and (min-width: 60em) {
+  .md-search__form { height: 2rem; background: #f4f4f4; border-radius: 0; box-shadow: none; }
+  .md-search__inner { width: 9rem; }
+}
+.md-search__input { font-size: .7rem; }
+.md-search__input::placeholder { color: var(--vz-muted); }
+
+/* ---------- the drawer on phones and the page's own contents ---------- */
+.md-nav { font-size: .66rem; }
+.md-nav__title { color: #666; font-weight: 600; box-shadow: none !important; }
+.md-nav__link:hover, .md-nav__link--active, .md-nav__item .md-nav__link--active { color: #111; }
+.md-nav__link--active { font-weight: 600; }
+
+/* ---------- headings ---------- */
+.md-typeset h1 { font-weight: 600; color: #111; letter-spacing: -.035em; line-height: 1.1; font-size: 2.2rem; margin-bottom: .6em; }
+.md-typeset h2 { font-weight: 600; color: #111; letter-spacing: -.02em; line-height: 1.2; font-size: 1.2rem; margin-top: 2.6em; display: flex; align-items: center; gap: .55rem; }
+.md-typeset h3 { font-weight: 600; font-size: .9rem; color: #111; margin-top: 1.8em; }
+.md-typeset h4 { font-weight: 600; font-size: .8rem; color: #111; }
+.md-typeset .headerlink { color: var(--vz-border-strong); }
+.md-typeset h1 + p, .md-typeset .lead { font-size: .9rem; color: #555; line-height: 1.5; }
+
+/* ---------- links, kbd, inline code ---------- */
+.md-typeset a { text-decoration: underline; text-decoration-color: var(--vz-border-strong); text-underline-offset: 2px; }
+.md-typeset a:hover { color: var(--vz-text-strong); text-decoration-color: var(--vz-text-strong); }
+.md-typeset .headerlink, .md-typeset .md-button, .md-typeset .vz-card a.vz-card-link { text-decoration: none; }
+.md-typeset kbd {
+  font-family: var(--md-code-font-family); font-size: .66em; color: var(--vz-text-strong);
+  background: var(--vz-surface); border: 1px solid var(--vz-border-strong); border-bottom-width: 2px;
+  border-radius: 5px; box-shadow: none; padding: .1em .45em;
+}
+.md-typeset code { border-radius: 5px; font-size: .84em; }
+.md-typeset :not(pre) > code { background: var(--vz-sunken); color: var(--vz-text-strong); padding: .1em .38em;
+  border: 1px solid var(--vz-border); }
+
+/* ---------- code blocks: the app's console ---------- */
+.md-typeset pre > code { background: var(--vz-console); color: #e6e6e6; border-radius: var(--vz-r-card); padding: 1em 1.2em; }
+.md-typeset .highlight { --md-code-hl-comment-color: #8a8a8a; --md-code-hl-string-color: #e8c38a;
+  --md-code-hl-keyword-color: #9ec1e8; --md-code-hl-name-color: #e6e6e6; --md-code-hl-function-color: #b7e0b0;
+  --md-code-hl-operator-color: #cfcfcf; --md-code-hl-punctuation-color: #bdbdbd; --md-code-hl-number-color: #e8a7b0;
+  --md-code-hl-constant-color: #e8a7b0; --md-code-hl-variable-color: #e6e6e6; --md-code-hl-generic-color: #bdbdbd; }
+.md-typeset .highlight .gp, .md-typeset .highlight .go { color: #8a8a8a; }
+.md-typeset .md-code__button, .md-clipboard { color: #8a8a8a; }
+.md-typeset .highlight span.filename { background: #262626; color: #bdbdbd; border-radius: var(--vz-r-card) var(--vz-r-card) 0 0;
+  font-family: var(--md-code-font-family); font-weight: 500; font-size: .7em; border-bottom: 1px solid #333; }
+.md-typeset .highlight span.filename + pre > code { border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* ---------- admonitions: flat cards ---------- */
+.md-typeset .admonition, .md-typeset details {
+  border: 0; border-radius: 0;
+  box-shadow: none; background: var(--vz-surface-2); font-size: .74rem;
+}
+.md-typeset .admonition-title, .md-typeset summary { background: transparent !important; font-weight: 600; color: var(--vz-text-strong); }
+.md-typeset .admonition-title::before, .md-typeset summary::before { background-color: var(--vz-text-strong) !important; }
+.md-typeset .admonition.warning, .md-typeset details.warning { border-left-color: var(--vz-warn); }
+.md-typeset .admonition.warning > .admonition-title::before { background-color: var(--vz-warn) !important; }
+.md-typeset .admonition.danger { border-left-color: var(--vz-danger); }
+.md-typeset .admonition.danger > .admonition-title::before { background-color: var(--vz-danger) !important; }
+
+/* ---------- tables ---------- */
+.md-typeset table:not([class]) { border: 0; border-radius: var(--vz-r-card); box-shadow: var(--vz-shadow-card);
+  font-size: .72rem; overflow: hidden; }
+.md-typeset table:not([class]) th { background: none; color: var(--vz-text-strong); font-weight: 600; font-size: .62rem;
+  border-bottom: 1px solid var(--vz-border); }
+.md-typeset table:not([class]) td { border-top: 1px solid var(--vz-border); }
+
+/* ---------- screenshots: framed like app cards ---------- */
+.md-typeset figure { margin: 1.6em auto; max-width: 100%; }
+.md-typeset figure img, .md-typeset img.shot {
+  border: 1px solid var(--vz-border); border-radius: var(--vz-r-card); box-shadow: var(--vz-shadow-raised);
+  background: var(--vz-surface);
+}
+.md-typeset figure.bare img { border: none; box-shadow: none; background: none; }
+.md-typeset figcaption { font-size: .64rem; color: var(--vz-muted); max-width: 46rem; margin-top: .9em; font-style: normal; }
+.md-typeset figcaption strong { color: var(--vz-text-2); }
+.md-typeset .render { background: #fff; }   /* 3D renders are drawn on white, keep them so in dark mode */
+
+/* a row of renders */
+.vz-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .8rem; margin: 1.4em 0; }
+.vz-gallery figure { margin: 0; }
+.vz-gallery img { width: 100%; }
+.vz-gallery figcaption { margin-top: .5em; text-align: center; }
+
+/* ---------- cards: the app's .card ---------- */
+.vz-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem 2rem; margin: .6em 0 2em; }
+.vz-card { position: relative; display: flex; flex-direction: column; gap: .1rem; padding: .5rem 0; }
+.vz-card:hover .vz-card-link { text-decoration: underline; text-underline-offset: 3px; }
+.vz-card .vz-card-title { font-weight: 600; color: var(--vz-text-strong); font-size: .78rem; display: flex; align-items: center; gap: .5rem; }
+.vz-card p { margin: 0; color: var(--vz-text-2); font-size: .7rem; line-height: 1.55; }
+.vz-card a.vz-card-link::after { content: ""; position: absolute; inset: 0; }
+.vz-card a.vz-card-link { color: inherit; }
+.vz-card .vz-chip { margin-left: auto; }
+
+.vz-vox { display: none; }
+
+/* chips, as the type tags in the object list */
+.vz-chip { display: inline-block; font-size: .56rem; font-weight: 500; color: var(--vz-text-2); background: var(--vz-sunken);
+  border: 1px solid var(--vz-border); border-radius: 5px; padding: .05em .45em; line-height: 1.6; white-space: nowrap; }
+
+/* ---------- numbered steps: square counters ---------- */
+.vz-steps { counter-reset: step; list-style: none; padding: 0; margin-left: 0 !important; }
+.md-typeset ol.vz-steps > li, .vz-steps > li { counter-increment: step; position: relative; padding-left: 2.4rem; margin: 0 0 1.1em; }
+.vz-steps > li::before {
+  content: counter(step); position: absolute; left: 0; top: .05em; width: 1.45rem; height: 1.45rem;
+  display: grid; place-items: center; border-radius: 5px; background: var(--vz-accent); color: var(--vz-on-accent);
+  font-family: var(--md-code-font-family); font-size: .66rem; font-weight: 500;
+}
+/* numbered sections: ## Title { .vz-numbered } */
+.md-content__inner { counter-reset: vz-step; }
+.md-typeset h2.vz-numbered { counter-increment: vz-step; }
+.md-typeset h2.vz-numbered::before {
+  content: counter(vz-step); width: 1.55rem; height: 1.55rem; margin: 0; box-shadow: none; border-radius: 6px;
+  display: grid; place-items: center; background: var(--vz-accent); color: var(--vz-on-accent);
+  font-family: var(--md-code-font-family); font-size: .72rem; font-weight: 500;
+}
+
+.vz-divider { height: 1px; margin: 2.6em 0; background: var(--vz-border); }
+
+/* ---------- buttons: Render (filled) and the bordered .btn ---------- */
+.md-typeset .md-button {
+  border-radius: 0; border: 1px solid var(--vz-border-strong); color: var(--vz-text-strong); background: var(--vz-surface);
+  font-weight: 600; font-size: .72rem; padding: .5em 1.15em; transition: background .11s, border-color .11s;
+}
+.md-typeset .md-button:hover, .md-typeset .md-button:focus { background: var(--vz-hover); color: var(--vz-text-strong); border-color: var(--vz-text-2); }
+.md-typeset .md-button--primary { background: var(--vz-accent); border-color: var(--vz-accent); color: var(--vz-on-accent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
+.md-typeset .md-button--primary:hover, .md-typeset .md-button--primary:focus { background: #363636; border-color: #363636; color: var(--vz-on-accent); }
+
+/* ---------- diagrams (inline SVG files) ---------- */
+.md-typeset figure.diagram img { border: 1px solid var(--vz-border); background: var(--vz-surface-2); box-shadow: none; }
+
+/* ---------- footer ---------- */
+.md-footer { border-top: 1px solid var(--vz-border); }
+.md-footer-meta { background: #fff; }
+.md-footer__inner { padding: .4rem; }
+.md-footer__link { opacity: .85; }
+
+/* ---------- misc ---------- */
+.md-typeset hr { border-bottom: 1px solid var(--vz-border); }
+.md-typeset .tabbed-labels > label { font-size: .66rem; font-weight: 500; color: var(--vz-text-2); }
+.md-typeset .tabbed-set > input:checked + label, .md-typeset .tabbed-labels > label:hover { color: var(--vz-text-strong); }
+.md-typeset .tabbed-labels::before { background: var(--vz-accent); }
+.md-typeset dl dt { font-weight: 600; color: var(--vz-text-strong); }
+.md-typeset dl dd { color: var(--vz-text-2); }
+.md-top { background: var(--vz-accent); color: var(--vz-on-accent); }
+.md-top:hover { background: #363636; color: #fff; }
+
+/* ---------- inline SVG diagrams (docs/assets/diagrams), themed by the tokens ---------- */
+.vz-figure { margin: 1.6em 0 2em; padding: 1rem; border: 1px solid var(--vz-border); border-radius: var(--vz-r-card);
+  background: var(--vz-surface-2); }
+.vz-figure figcaption, .md-typeset .vz-figure p.caption { font-size: .64rem; color: var(--vz-muted); margin: .6em .2em 0; }
+.md-typeset .vz-figure p { margin: 0; }
+.vz-diagram { display: block; width: 100%; height: auto; font-family: var(--md-text-font-family); }
+.vz-diagram .d-panel { fill: none; stroke: var(--vz-border-strong); stroke-dasharray: 3 4; }
+.vz-diagram .d-box { fill: var(--vz-surface); stroke: var(--vz-border); }
+.vz-diagram .d-box-dark { fill: var(--vz-viewer); stroke: #2a2a2a; }
+.vz-diagram .d-box-console { fill: var(--vz-console); stroke: #2a2a2a; }
+.vz-diagram .d-row { fill: var(--vz-surface-2); stroke: var(--vz-border); }
+.vz-diagram .d-vox { fill: var(--vz-accent); rx: 1.5px; }
+.vz-diagram .d-vox2 { fill: var(--vz-v2); rx: 1.5px; }
+.vz-diagram text { dominant-baseline: middle; }
+.vz-diagram .d-cap { fill: var(--vz-muted); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; font-family: var(--md-code-font-family); }
+.vz-diagram .d-h { fill: var(--vz-text-strong); font-size: 14px; font-weight: 600; }
+.vz-diagram .d-s { fill: var(--vz-text); font-size: 12.5px; }
+.vz-diagram .d-m { fill: var(--vz-muted); font-size: 11px; font-family: var(--md-code-font-family); }
+.vz-diagram .d-tag { fill: var(--vz-text-2); font-size: 10px; }
+.vz-diagram .d-h-inv { fill: #fff; font-size: 14px; font-weight: 600; }
+.vz-diagram .d-s-inv { fill: #d0d0d0; font-size: 12.5px; }
+.vz-diagram .d-m-inv { fill: #8a8a8a; font-size: 11px; font-family: var(--md-code-font-family); }
+.vz-diagram .d-mono-inv { fill: #e6e6e6; font-size: 12.5px; font-family: var(--md-code-font-family); }
+.vz-diagram .d-arrow { fill: none; stroke: var(--vz-text-2); stroke-width: 1.4; }
+.vz-diagram .d-arrowhead { fill: var(--vz-text-2); }
+
+/* Material colours each admonition type (blue notes, green tips…); keep them monochrome like the app */
+.md-typeset .admonition, .md-typeset details { border: 0 !important; }
+.md-typeset .admonition.warning, .md-typeset details.warning { border-left-color: var(--vz-warn) !important; }
+.md-typeset .admonition.danger, .md-typeset details.danger { border-left-color: var(--vz-danger) !important; }
+.md-typeset .admonition:focus-within, .md-typeset details:focus-within { box-shadow: none; }
+.md-typeset details > summary::after { background-color: var(--vz-muted); }
+.md-grid { max-width: 64rem; }
+.md-typeset table:not([class]) td code { white-space: nowrap; }
+/* a narrow screenshot beside the text it explains */
+.md-typeset figure.vz-aside { float: right; margin: .2em 0 1em 1.6em; max-width: 42%; }
+@media screen and (max-width: 45em) { .md-typeset figure.vz-aside { float: none; margin: 1.2em auto; max-width: 100%; } }
+.md-typeset .render { border: 0 !important; }
+.md-typeset .vz-figure { border: 0; padding: 0; background: none; }

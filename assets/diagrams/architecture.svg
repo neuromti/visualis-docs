@@ -1,0 +1,37 @@
+<svg class="vz-diagram" viewBox="0 0 760 250" role="img" aria-labelledby="ar-t" xmlns="http://www.w3.org/2000/svg">
+  <title id="ar-t">The window, the Python side and the 3D render process</title>
+  <defs><marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-arrowhead" d="M0 0 10 5 0 10z"/></marker></defs>
+  <g transform="translate(10,20)">
+    <rect class="d-box" width="220" height="120" rx="10"/>
+    <rect class="d-vox" x="16" y="18" width="9" height="9"/><rect class="d-vox2" x="27" y="18" width="9" height="9"/>
+    <text class="d-h" x="46" y="28">Visualis window</text>
+    <text class="d-s" x="16" y="56">objects, properties, scenes</text>
+    <text class="d-s" x="16" y="78">2D slicer (WebGL)</text>
+    <text class="d-m" x="16" y="104">HTML/JS in pywebview + Qt</text>
+  </g>
+  <g transform="translate(270,20)">
+    <rect class="d-box" width="220" height="120" rx="10"/>
+    <rect class="d-vox" x="16" y="18" width="9" height="9" style="fill:var(--vz-gpi)"/><rect class="d-vox2" x="27" y="18" width="9" height="9"/>
+    <text class="d-h" x="46" y="28">Python side</text>
+    <text class="d-s" x="16" y="56">reads NIfTI, MIF, TCK, meshes</text>
+    <text class="d-s" x="16" y="78">scenes, atlases, tract names</text>
+    <text class="d-m" x="16" y="104">one Api object</text>
+  </g>
+  <g transform="translate(530,20)">
+    <rect class="d-box-dark" width="220" height="120" rx="10"/>
+    <text class="d-h-inv" x="16" y="28">3D render window</text>
+    <text class="d-s-inv" x="16" y="56">PyVista / VTK, own process</text>
+    <text class="d-s-inv" x="16" y="78">follows your edits live</text>
+    <text class="d-m-inv" x="16" y="104">screenshots, movies, glTF</text>
+  </g>
+  <path class="d-arrow" d="M232 80 L 266 80" marker-end="url(#ar-a)" marker-start="url(#ar-a)"/>
+  <path class="d-arrow" d="M492 80 L 526 80" marker-end="url(#ar-a)" marker-start="url(#ar-a)"/>
+  <g transform="translate(270,180)">
+    <rect class="d-box-console" width="220" height="50" rx="10"/>
+    <text class="d-mono-inv" x="16" y="31">$ visualis open stn.nii.gz</text>
+  </g>
+  <path class="d-arrow" d="M380 178 L 380 144" marker-end="url(#ar-a)"/>
+  <text class="d-m" x="392" y="166">local socket, your user only</text>
+  <text class="d-m" x="16" y="208">scripts and agents drive the same</text>
+  <text class="d-m" x="16" y="226">window you are looking at</text>
+</svg>

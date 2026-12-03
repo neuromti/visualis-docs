@@ -1,0 +1,1426 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The lab's MRI and DTI viewer: masks, tractograms, atlases and DBS electrodes in 2D and 3D.">
+      
+      
+      
+        <link rel="canonical" href="https://neuromti.github.io/visualis-docs/reference/scripting/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../shortcuts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Scripting with visualis - Visualis</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/visualis.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/landing.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#scripting-with-visualis" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." class="md-header__button md-logo" aria-label="Visualis" data-md-component="logo">
+  <img src="../../assets/voxel-sphere.png" alt="logo">
+</a>
+    <label class="md-header__button md-icon" for="__drawer"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic"><span class="md-ellipsis">Visualis</span></div>
+        <div class="md-header__topic" data-md-component="header-topic"><span class="md-ellipsis">Scripting with visualis</span></div>
+      </div>
+    </div>
+    <div class="vz-links">
+      
+      <a href="../../start/install/">Install</a>
+      
+      <a href="../../guide/">Guide</a>
+      
+      <a href="../" aria-current="true">Reference</a>
+      
+    </div>
+    
+      <label class="md-header__button md-icon" for="__search" aria-label="search.title" title="search.title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+  </nav>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+  
+    
+<nav class="vz-menu vz-menu-side" aria-label="Documentation">
+  
+  <details open>
+    <summary>Getting started</summary>
+    <ul>
+      
+      <li><a href="../../start/">Overview</a></li>
+      
+      <li><a href="../../start/install/">Install</a></li>
+      
+      <li><a href="../../start/first-scene/">Your first scene</a></li>
+      
+    </ul>
+  </details>
+  
+  <details>
+    <summary>Guide</summary>
+    <ul>
+      
+      <li><a href="../../guide/">Overview</a></li>
+      
+      <li><a href="../../guide/objects/">Objects and styling</a></li>
+      
+      <li><a href="../../guide/atlases/">Atlas library and tract names</a></li>
+      
+      <li><a href="../../guide/electrodes/">Electrodes</a></li>
+      
+      <li><a href="../../guide/slicer/">The 2D slicer</a></li>
+      
+      <li><a href="../../guide/view3d/">The 3D view and rendering</a></li>
+      
+      <li><a href="../../guide/glass-brain/">Glass brain</a></li>
+      
+      <li><a href="../../guide/clean-view/">Clean view</a></li>
+      
+      <li><a href="../../guide/scenes/">Saved and recent scenes</a></li>
+      
+      <li><a href="../../guide/export/">Sharing a scene</a></li>
+      
+    </ul>
+  </details>
+  
+  <details open>
+    <summary>Reference</summary>
+    <ul>
+      
+      <li><a href="../">Overview</a></li>
+      
+      <li><a href="./" aria-current="page">Scripting with visualis</a></li>
+      
+      <li><a href="../shortcuts/">Keyboard shortcuts</a></li>
+      
+      <li><a href="../troubleshooting/">Doctor, update, uninstall</a></li>
+      
+      <li><a href="../other-tools/">Other DTI Utils tools</a></li>
+      
+    </ul>
+  </details>
+  
+</nav>
+  
+  
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Visualis" class="md-nav__button md-logo" aria-label="Visualis" data-md-component="logo">
+      
+  <img src="../../assets/voxel-sphere.png" alt="logo">
+
+    </a>
+    Visualis
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../start/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../start/first-scene/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your first scene
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guide
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and styling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/atlases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atlas library and tract names
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/electrodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Electrodes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/slicer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 2D slicer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/view3d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The 3D view and rendering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/glass-brain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glass brain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/clean-view/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clean view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/scenes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Saved and recent scenes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sharing a scene
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting with visualis
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting with visualis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-of-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options of open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys-for-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys for style
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replies-and-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replies and exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Keyboard shortcuts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Doctor, update, uninstall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../other-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other DTI Utils tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options-of-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options of open
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys-for-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys for style
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#replies-and-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Replies and exit codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How it works
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="scripting-with-visualis">Scripting with <code>visualis</code><a class="headerlink" href="#scripting-with-visualis" title="Permanent link">&para;</a></h1>
+<p>The <code>visualis</code> command drives the Visualis window you have open: it opens files, styles them, switches views, saves and loads scenes, and captures the 2D view. Use it from a terminal, from your own scripts, or let an AI agent show you what it made. If Visualis is not running, the command starts it first.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gp">$ </span>visualis<span class="w"> </span>open<span class="w"> </span>~/data/STN_left.nii.gz<span class="w"> </span>~/data/STN_right.nii.gz<span class="w"> </span>--type<span class="w"> </span>binary<span class="w"> </span>--color<span class="w"> </span><span class="s2">"#e9c46a"</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gp">$ </span>visualis<span class="w"> </span>open<span class="w"> </span>~/data/DRTT_left.tck<span class="w"> </span>--color<span class="w"> </span><span class="s2">"#2a9d8f"</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gp">$ </span>visualis<span class="w"> </span>view<span class="w"> </span>2d<span class="w"> </span>--layout<span class="w"> </span>grid<span class="w"> </span>--at<span class="w"> </span>-12<span class="w"> </span>-13<span class="w"> </span>-7
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gp">$ </span>visualis<span class="w"> </span>screenshot<span class="w"> </span>~/Desktop/stn.png
+</code></pre></div>
+<figure>
+<p><img alt="What visualis screenshot writes: the three planes of the 2D view at 1800 by 600 pixels" src="../../assets/images/slicer-export.png" /></p>
+<figcaption><strong><code>visualis screenshot</code></strong> draws the 2D view at a fixed size (here <code>--width 1800 --height 600</code>), without the window's toolbars.</figcaption>
+</figure>
+<h2 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>visualis status</code></td>
+<td>whether it runs, the scene's name and its objects</td>
+</tr>
+<tr>
+<td><code>visualis start</code></td>
+<td>make sure it runs, and bring the window forward</td>
+</tr>
+<tr>
+<td><code>visualis open FILE… [options]</code></td>
+<td>add files, styled with the options below</td>
+</tr>
+<tr>
+<td><code>visualis style NAME key=value…</code></td>
+<td>change an object's look</td>
+</tr>
+<tr>
+<td><code>visualis remove NAME…</code> / <code>--all</code></td>
+<td>remove objects</td>
+</tr>
+<tr>
+<td><code>visualis view 3d\|2d\|scenes [--layout L] [--at X Y Z]</code></td>
+<td>switch view; for 2D, the layout (<code>grid</code>, <code>row</code>, <code>A</code>, <code>C</code>, <code>S</code>, <code>AC</code>, <code>AS</code>, <code>CS</code>) and the crosshair in mm</td>
+</tr>
+<tr>
+<td><code>visualis scenes</code></td>
+<td>list saved scenes</td>
+</tr>
+<tr>
+<td><code>visualis load-scene NAME</code> / <code>save-scene NAME [--project P]</code></td>
+<td>load or save a scene</td>
+</tr>
+<tr>
+<td><code>visualis render</code></td>
+<td>open the 3D window, as the Render button does</td>
+</tr>
+<tr>
+<td><code>visualis screenshot OUT.png [--width W --height H]</code></td>
+<td>capture the 2D view (switch to it first)</td>
+</tr>
+<tr>
+<td><code>visualis export-scene OUT.html [--glb] [--title T] [--max-mb N] [--scene NAME]</code></td>
+<td><a href="../../guide/export/">export</a> the 3D scene; with <code>--scene</code> and Visualis closed it runs without a window</td>
+</tr>
+<tr>
+<td><code>visualis doctor</code>, <code>update</code>, <code>uninstall</code></td>
+<td>see <a href="../troubleshooting/">Doctor, update, uninstall</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>NAME</strong> is an object's name, id, full path, or file name if that is unique. <code>visualis status</code> lists them.</p>
+<h3 id="options-of-open">Options of <code>open</code><a class="headerlink" href="#options-of-open" title="Permanent link">&para;</a></h3>
+<dl>
+<dt><code>--clear</code></dt>
+<dd>Remove every object first. This replaces what the user has open; use it only when a fresh view is wanted.</dd>
+<dt><code>--view 2d|3d</code></dt>
+<dd>Switch to that view afterwards.</dd>
+<dt><code>--color "#hex"</code>, <code>--opacity 0.6</code></dt>
+<dd>The look of the new objects.</dd>
+<dt><code>--type prob|binary|labels|meshes|heatmap|outline|mesh</code></dt>
+<dd>How to draw them. <code>outline</code> and <code>mesh</code> are 2D-only looks of a mask.</dd>
+<dt><code>--colormap NAME</code>, <code>--range LO HI</code></dt>
+<dd>For intensity images and heatmaps: the slicer colormap (e.g. <code>hot</code>, <code>gray</code>) and the value window.</dd>
+</dl>
+<h3 id="keys-for-style">Keys for <code>style</code><a class="headerlink" href="#keys-for-style" title="Permanent link">&para;</a></h3>
+<p>Values are JSON, so quote strings twice in the shell:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>visualis<span class="w"> </span>style<span class="w"> </span><span class="s2">"STN left"</span><span class="w"> </span><span class="nv">color</span><span class="o">=</span><span class="s1">'"#ff0000"'</span><span class="w"> </span><span class="nv">opacity</span><span class="o">=</span><span class="m">0</span>.5<span class="w"> </span><span class="nv">material</span><span class="o">=</span><span class="s1">'"glossy"'</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>visualis<span class="w"> </span>style<span class="w"> </span>DRTT_left.tck<span class="w"> </span><span class="nv">fiberMode</span><span class="o">=</span><span class="s1">'"Full tubes"'</span><span class="w"> </span><span class="nv">tube</span><span class="o">=</span><span class="m">0</span>.3<span class="w"> </span><span class="nv">fibersShown</span><span class="o">=</span><span class="m">0</span>.4
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>as for <code>open --type</code></td>
+</tr>
+<tr>
+<td><code>color</code>, <code>opacity</code>, <code>visible</code></td>
+<td><code>"#rrggbb"</code>, 0–1, <code>true</code>/<code>false</code></td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td><code>"matte"</code>, <code>"satin"</code>, <code>"plastic"</code>, <code>"glossy"</code>, <code>"metal"</code>, <code>"chrome"</code>, <code>"wax"</code>, <code>"glass"</code>, <code>"glow"</code></td>
+</tr>
+<tr>
+<td><code>threshold</code></td>
+<td>surface level of a probability mask</td>
+</tr>
+<tr>
+<td><code>silhouette</code>, <code>smooth</code>, <code>refine</code>, <code>mirror</code></td>
+<td><code>true</code>/<code>false</code></td>
+</tr>
+<tr>
+<td><code>fiberMode</code>, <code>fiberColorMode</code></td>
+<td><code>"Lit lines"</code> / <code>"Flat lines"</code> / <code>"Full tubes"</code>; <code>"fixed"</code> or <code>"global"</code> (by direction)</td>
+</tr>
+<tr>
+<td><code>fibersShown</code>, <code>tube</code></td>
+<td>share of streamlines (0–1); tube thickness in mm</td>
+</tr>
+<tr>
+<td><code>colormap</code>, <code>range</code>, <code>sliceColormap</code></td>
+<td>heatmap colormap and range; 2D colormap</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>rename</td>
+</tr>
+</tbody>
+</table>
+<h2 id="replies-and-exit-codes">Replies and exit codes<a class="headerlink" href="#replies-and-exit-codes" title="Permanent link">&para;</a></h2>
+<p>Every command prints the app's reply as JSON and exits with 0 when it says <code>"ok": true</code>, so scripts can check it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>visualis<span class="w"> </span>status
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">  "ok": true,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">  "pid": 48211,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">  "ready": true,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="go">  "scene": "Motor STN, both sides",</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">  "objects": [</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="go">    {"id": "3f9c1a0b2e", "name": "STN left", "type": "binary_mask", "path": "/home/you/data/STN_left.nii.gz", "visible": true},</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="go">    …</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="go">  ]</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="go">}</span>
+</code></pre></div>
+<h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h2>
+<p>The command talks to the open window over a Unix socket that only your user can open: <code>$XDG_RUNTIME_DIR/visualis/control.sock</code>. Each connection sends one JSON line, <code>{"cmd": …}</code>, and gets one JSON line back. What changes the window runs through the same functions as the buttons, so the window, undo and saved scenes all stay consistent.</p>
+<p>When it has to start Visualis, it does so in its own memory-capped systemd unit (12 GB), so the app outlives the shell it was started from. Its log is <code>~/.cache/visualis/visualis.log</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">For AI agents and scripts on a shared PC</p>
+<ul>
+<li>Add to what is open; <code>--clear</code> and <code>remove --all</code> replace the user's workspace.</li>
+<li><code>visualis screenshot</code> lets an agent check its own result: switch to <code>view 2d</code>, then capture.</li>
+<li>If the reply says Visualis is open but takes no remote commands, it was started before remote control existed. Ask the user to restart it; never kill it.</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../shortcuts/" class="md-footer__link md-footer__link--next" aria-label="Next: Keyboard shortcuts">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Keyboard shortcuts
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      DTI Utils · MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/landing.js"></script>
+      
+    
+  </body>
+</html>
